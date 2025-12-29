@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment | Bright Smile Dental</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+                .font-display { font-family: 'Playfair Display', serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%); }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .service-card:hover { transform: translateY(-10px); }
+        .tooth-icon { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* html { scroll-behavior: smooth; } */
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 50%, #155e75 100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+            color: white;
+        }
+        
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                        <i class="fas fa-tooth text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold text-sky-600" >Bright Smile</span>
+                        <span class="block text-xs text-gray-500 -mt-1">Dental Clinic</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-sky-600 transition font-medium">Home</a>
+                    <a href="Services.html" class="text-sky-600 font-semibold border-b-2 border-sky-600 pb-1">Services</a>
+                    <a href="About.html" class="text-gray-600 hover:text-sky-600 transition font-medium">About</a>
+                    <!-- <a href="#" class="text-gray-600 hover:text-sky-600 transition font-medium">Team</a> -->
+                    <a href="Contact.html" class="text-gray-600 hover:text-sky-600 transition font-medium">Contact</a>
+                    <button class="gradient-bg text-white px-6 py-2 rounded-full hover:shadow-lg transition">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </button>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="https://019b686a-f49c-7707-8798-251d01ad02cc.arena.site" class="block text-gray-600 hover:text-sky-600 py-2">Home</a>
+                <a href="#" class="block text-sky-600 font-semibold py-2">Services</a>
+                <a href="#" class="block text-gray-600 hover:text-sky-600 py-2">About</a>
+                <a href="#" class="block text-gray-600 hover:text-sky-600 py-2">Team</a>
+                <a href="#" class="block text-gray-600 hover:text-sky-600 py-2">Contact</a>
+                <button class="w-full gradient-bg text-white px-6 py-2 rounded-full">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="pulse-dot w-2 h-2 bg-green-400 rounded-full"></span>
+                        <span class="text-cyan-100 text-sm">Now Accepting New Patients</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Book Your Dental Appointment Today</h1>
+                    <p class="text-xl text-cyan-100 mb-8">Experience world-class dental care with our team of expert professionals. Choose from our comprehensive range of services.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services" class="bg-white text-cyan-700 px-8 py-3 rounded-full font-semibold hover:bg-cyan-50 transition shadow-lg">
+                            <i class="fas fa-calendar-alt mr-2"></i>View Services
+                        </a>
+                        <a href="tel:+1280402765" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-cyan-700 transition">
+                            <i class="fas fa-phone mr-2"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=400&fit=crop" alt="Dental Office" class="rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="bg-white py-8 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-cyan-600">15+</div>
+                    <div class="text-gray-500">Years Experience</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-cyan-600">10,000+</div>
+                    <div class="text-gray-500">Happy Patients</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-cyan-600">20+</div>
+                    <div class="text-gray-500">Expert Dentists</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-cyan-600">4.9★</div>
+                    <div class="text-gray-500">Patient Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Dental Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">From routine cleanings to advanced cosmetic procedures, we offer comprehensive dental care for the whole family.</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="category-btn active px-6 py-2 rounded-full border-2 border-cyan-600 font-medium transition" onclick="filterServices('all')">
+                    All Services
+                </button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-cyan-600 text-cyan-600 font-medium hover:bg-cyan-50 transition" onclick="filterServices('preventive')">
+                    <i class="fas fa-shield-alt mr-1"></i> Preventive
+                </button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-cyan-600 text-cyan-600 font-medium hover:bg-cyan-50 transition" onclick="filterServices('cosmetic')">
+                    <i class="fas fa-sparkles mr-1"></i> Cosmetic
+                </button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-cyan-600 text-cyan-600 font-medium hover:bg-cyan-50 transition" onclick="filterServices('restorative')">
+                    <i class="fas fa-tools mr-1"></i> Restorative
+                </button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-cyan-600 text-cyan-600 font-medium hover:bg-cyan-50 transition" onclick="filterServices('orthodontics')">
+                    <i class="fas fa-teeth mr-1"></i> Orthodontics
+                </button>
+                <button class="category-btn px-6 py-2 rounded-full border-2 border-cyan-600 text-cyan-600 font-medium hover:bg-cyan-50 transition" onclick="filterServices('surgical')">
+                    <i class="fas fa-user-md mr-1"></i> Surgical
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Teeth Cleaning -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="preventive">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&h=250&fit=crop" alt="Teeth Cleaning" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">Preventive</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>30-60 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Professional Teeth Cleaning</h3>
+                        <p class="text-gray-600 text-sm mb-4">Comprehensive cleaning to remove plaque, tartar, and stains. Includes polishing and fluoride treatment for optimal oral health.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$99 <span class="text-sm text-gray-400 font-normal">starting</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(234)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Professional Teeth Cleaning', '$99')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teeth Whitening -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="cosmetic">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=250&fit=crop" alt="Teeth Whitening" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-purple-500 text-white text-xs px-3 py-1 rounded-full">Cosmetic</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>60-90 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Teeth Whitening</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional-grade whitening treatment that brightens your smile up to 8 shades. Safe, effective, and long-lasting results.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$299 <span class="text-sm text-gray-400 font-normal">per session</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 ml-1">(189)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Teeth Whitening', '$299')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dental Fillings -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="restorative">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=250&fit=crop" alt="Dental Fillings" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Restorative</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>30-60 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Dental Fillings</h3>
+                        <p class="text-gray-600 text-sm mb-4">Tooth-colored composite fillings that blend seamlessly with your natural teeth. Durable, safe, and aesthetically pleasing.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$150 <span class="text-sm text-gray-400 font-normal">per tooth</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(312)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Dental Fillings', '$150')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orthodontics / Braces -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="orthodontics">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=400&h=250&fit=crop" alt="Orthodontics" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Orthodontics</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>12-24 months
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Braces & Orthodontics</h3>
+                        <p class="text-gray-600 text-sm mb-4">Traditional metal braces and ceramic options for teeth alignment. Customized treatment plans for children and adults.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$3,500 <span class="text-sm text-gray-400 font-normal">full treatment</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(156)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Braces & Orthodontics', '$3,500')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Consultation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Invisalign -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="orthodontics">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&h=250&fit=crop" alt="Invisalign" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Orthodontics</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>6-18 months
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Invisalign Clear Aligners</h3>
+                        <p class="text-gray-600 text-sm mb-4">Virtually invisible aligners that straighten teeth without metal brackets. Removable, comfortable, and effective.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$4,500 <span class="text-sm text-gray-400 font-normal">full treatment</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(201)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Invisalign Clear Aligners', '$4,500')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Consultation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Root Canal -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="restorative">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=250&fit=crop" alt="Root Canal" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Restorative</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>60-90 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Root Canal Treatment</h3>
+                        <p class="text-gray-600 text-sm mb-4">Pain-free endodontic treatment to save infected teeth. Modern techniques ensure comfort and quick recovery.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$800 <span class="text-sm text-gray-400 font-normal">per tooth</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 ml-1">(178)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Root Canal Treatment', '$800')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dental Crowns -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="restorative">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1609207131935-58292cb5a6e6?w=400&h=250&fit=crop" alt="Dental Crowns" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Restorative</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>2 visits
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Dental Crowns</h3>
+                        <p class="text-gray-600 text-sm mb-4">Custom-made porcelain crowns that restore damaged teeth. Natural appearance and long-lasting durability.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$1,200 <span class="text-sm text-gray-400 font-normal">per crown</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(245)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Dental Crowns', '$1,200')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Veneers -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="cosmetic">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1581585095747-c3da56c91e37?w=400&h=250&fit=crop" alt="Veneers" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-purple-500 text-white text-xs px-3 py-1 rounded-full">Cosmetic</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>2-3 visits
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Porcelain Veneers</h3>
+                        <p class="text-gray-600 text-sm mb-4">Ultra-thin shells that transform your smile. Perfect for chips, gaps, discoloration, and misshapen teeth.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$1,500 <span class="text-sm text-gray-400 font-normal">per veneer</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(167)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Porcelain Veneers', '$1,500')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Consultation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dental Implants -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="surgical">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=400&h=250&fit=crop" alt="Dental Implants" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">Surgical</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>3-6 months
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Dental Implants</h3>
+                        <p class="text-gray-600 text-sm mb-4">Permanent tooth replacement solution. Titanium implants that look, feel, and function like natural teeth.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$3,000 <span class="text-sm text-gray-400 font-normal">per implant</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(134)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Dental Implants', '$3,000')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Consultation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tooth Extraction -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="surgical">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=250&fit=crop" alt="Tooth Extraction" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">Surgical</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>30-60 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Tooth Extraction</h3>
+                        <p class="text-gray-600 text-sm mb-4">Safe and gentle tooth removal including wisdom teeth. Performed under local anesthesia for comfort.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$200 <span class="text-sm text-gray-400 font-normal">per tooth</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 ml-1">(289)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Tooth Extraction', '$200')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dental Checkup -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="preventive">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=400&h=250&fit=crop" alt="Dental Checkup" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">Preventive</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>30 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Comprehensive Exam</h3>
+                        <p class="text-gray-600 text-sm mb-4">Thorough examination including digital X-rays, oral cancer screening, and personalized treatment planning.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$75 <span class="text-sm text-gray-400 font-normal">new patient</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-500 ml-1">(412)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Comprehensive Exam', '$75')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gum Treatment -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="preventive">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=400&h=250&fit=crop" alt="Gum Treatment" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">Preventive</span>
+                        <span class="absolute top-4 right-4 bg-white/90 text-cyan-700 text-xs px-3 py-1 rounded-full font-semibold">
+                            <i class="fas fa-clock mr-1"></i>60-90 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Periodontal Treatment</h3>
+                        <p class="text-gray-600 text-sm mb-4">Deep cleaning and gum disease treatment. Scaling and root planing to restore gum health and prevent tooth loss.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-2xl font-bold text-cyan-600">$350 <span class="text-sm text-gray-400 font-normal">per quadrant</span></div>
+                            <div class="flex items-center text-yellow-500 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-500 ml-1">(98)</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Periodontal Treatment', '$350')" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Now
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="bg-gradient-to-br from-cyan-700 to-cyan-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Choose Bright Smile Dental?</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Expert Dentists</h3>
+                    <p class="text-cyan-100 text-sm">Board-certified professionals with years of experience</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Latest Technology</h3>
+                    <p class="text-cyan-100 text-sm">State-of-the-art equipment for precise treatments</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Gentle Care</h3>
+                    <p class="text-cyan-100 text-sm">Comfortable, anxiety-free dental experience</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-credit-card text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Flexible Payment</h3>
+                    <p class="text-cyan-100 text-sm">Insurance accepted & financing available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Ready for Your Best Smile?</h2>
+            <p class="text-gray-600 mb-8">Schedule your appointment today and take the first step towards optimal dental health.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="openBookingModal('General Consultation', 'Free')" class="bg-cyan-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-cyan-700 transition shadow-lg text-lg">
+                    <i class="fas fa-calendar-alt mr-2"></i>Book Free Consultation
+                </button>
+                <a href="tel:+1280402765" class="border-2 border-cyan-600 text-cyan-600 px-8 py-4 rounded-full font-semibold hover:bg-cyan-50 transition text-lg">
+                    <i class="fas fa-phone mr-2"></i>(128) 040-2765
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-full flex items-center justify-center">
+                            <i class="fas fa-tooth text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">Bright Smile</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Providing exceptional dental care for the whole family since 2008.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-cyan-400 transition">Home</a></li>
+                        <li><a href="#services" class="hover:text-cyan-400 transition">Services</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Office Hours</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>Mon - Fri: 8:00 AM - 6:00 PM</li>
+                        <li>Saturday: 9:00 AM - 4:00 PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Dental Street, City</li>
+                        <li><i class="fas fa-phone mr-2"></i>(128) 040-2765</li>
+                        <li><i class="fas fa-envelope mr-2"></i>omar6940000@gmai.com</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Bright Smile Dental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeBookingModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg relative z-10 max-h-[90vh] overflow-y-auto">
+                <div class="bg-gradient-to-r from-cyan-600 to-cyan-700 text-white p-6 rounded-t-2xl">
+                    <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-white/80 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                    <h3 class="text-2xl font-bold">Book Appointment</h3>
+                    <p id="modalServiceName" class="text-cyan-100 mt-1">Service Name</p>
+                </div>
+                <form id="bookingForm" class="p-6 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                            <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                            <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                        <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date *</label>
+                            <input type="date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Time *</label>
+                            <select required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none">
+                                <option value="">Select time</option>
+                                <option value="9:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                                <option value="17:00">5:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                        <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none" placeholder="Any special requests or concerns..."></textarea>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="newPatient" class="mr-2 w-4 h-4 text-cyan-600">
+                        <label for="newPatient" class="text-sm text-gray-600">I am a new patient</label>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-600 to-cyan-700 text-white py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-cyan-800 transition shadow-md">
+                        <i class="fas fa-check-circle mr-2"></i>Confirm Booking
+                    </button>
+                    <p class="text-xs text-gray-500 text-center">By booking, you agree to our terms and conditions. We'll send a confirmation email shortly.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-4 rounded-xl shadow-lg hidden z-50 flex items-center space-x-3">
+        <i class="fas fa-check-circle text-2xl"></i>
+        <div>
+            <p class="font-semibold">Booking Confirmed!</p>
+            <p class="text-sm">We'll send you a confirmation email.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Filter services by category
+        function filterServices(category) {
+            const cards = document.querySelectorAll('.service-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-cyan-600');
+            });
+            event.target.classList.add('active');
+            event.target.classList.remove('text-cyan-600');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Open booking modal
+        function openBookingModal(serviceName, price) {
+            const modal = document.getElementById('bookingModal');
+            const serviceText = document.getElementById('modalServiceName');
+            serviceText.textContent = `${serviceName} - ${price}`;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close booking modal
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeBookingModal();
+            
+            // Show success toast
+            const toast = document.getElementById('successToast');
+            toast.classList.remove('hidden');
+            
+            // Hide toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeBookingModal();
+            }
+        });
+
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[type="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+
+        // Add fadeIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
